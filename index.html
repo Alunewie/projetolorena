@@ -256,16 +256,16 @@ body.hoje-active nav.tabs{background:linear-gradient(color-mix(in srgb,var(--pap
 #cat-wrap.happy .ear-l{animation:wiggle .5s ease-in-out 3}
 #cat-wrap.happy .ear-r{animation:wiggle .5s ease-in-out 3 reverse}
 @keyframes wiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
-#cat-wrap.sleeping .eye-open{display:none}
+#cat-wrap.sleeping .eye-open,#cat-wrap.purring .eye-open{display:none}
 .eye-closed{display:none}
-#cat-wrap.sleeping .eye-closed{display:block}
+#cat-wrap.sleeping .eye-closed,#cat-wrap.purring .eye-closed{display:block}
 #cat-wrap.sleeping .tail{animation-duration:6s}
 .zzz{position:absolute;top:-4px;right:2px;font-family:"Caveat",cursive;font-weight:700;font-size:1.2rem;color:var(--violet);opacity:0;pointer-events:none}
 #cat-wrap.sleeping .zzz{animation:zfloat 2.4s ease-in-out infinite}
 @keyframes zfloat{0%{opacity:0;transform:translateY(6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(1.15)}}
 .heart{position:absolute;font-size:1.05rem;color:var(--pink);pointer-events:none;animation:heartup 1.2s ease-out forwards}
 @keyframes heartup{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-56px) scale(1.25) rotate(14deg)}}
-#yarn{position:absolute;left:-6px;bottom:4px;width:28px;height:28px;display:none}
+#cat-btn svg#yarn{position:absolute;left:-6px;bottom:4px;width:28px;height:28px;display:none}
 #cat-wrap.playing #yarn{display:block;animation:yarnroll .55s ease-in-out infinite alternate}
 @keyframes yarnroll{from{transform:translateX(0) rotate(0)}to{transform:translateX(-32px) rotate(-160deg)}}
 #cat-wrap.playing .paw-r{animation:batt .55s ease-in-out infinite alternate}
@@ -476,7 +476,7 @@ body.hoje-active nav.tabs{background:linear-gradient(color-mix(in srgb,var(--pap
  <button data-cat="brincar">Brincar</button>
  <button data-cat="soneca">Soneca</button>
  </div>
- <button id="cat-btn" aria-label="Gatinho companheiro — clique para interagir">
+ <button id="cat-btn" aria-label="Gatinho companheiro — clique para interagir" aria-expanded="false">
  <span class="zzz">Z z</span>
  <svg id="yarn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#c97b92"/><path d="M6 14 Q20 24 34 12 M5 24 Q20 32 35 22 M12 6 Q22 20 14 35 M26 5 Q18 20 28 34" stroke="#a85d74" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
  <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -991,7 +991,7 @@ document.getElementById("canto-list").addEventListener("click", function (ev) {
  var it = state.items.find(function (i) { return i.id === id; }); if (!it) return;
  if (btn.dataset.act === "toggle") {
  it.done =!it.done;
- if (it.done) catSay("Item marcado como concluído.", "happy");
+ if (it.done) catSay("Prrr…", "happy");
  } else if (btn.dataset.act === "fav") { it.fav =!it.fav; }
  else if (btn.dataset.act === "del") {
  state.items = state.items.filter(function (i) { return i.id!== id; });
@@ -1137,7 +1137,7 @@ function renderQuizQ() {
 function finishQuiz() {
  state.quiz = { score: quizScore, at: Date.now() }; save();
  renderQuizResult();
- catSay("Resultado do questionário pronto.", "happy");
+ catSay("Miau.", "happy");
 }
 function renderQuizResult() {
  var score = state.quiz.score;
@@ -1365,7 +1365,7 @@ document.getElementById("weeks").addEventListener("click", function (ev) {
  state.trilha[key] =!state.trilha[key];
  if (!state.trilha[key]) delete state.trilha[key];
  save(); renderTrilha();
- if (state.trilha[key]) catSay("Etapa marcada como concluída.", "happy");
+ if (state.trilha[key]) catSay("Prrr…", "happy");
 });
 renderTrilha();
 
@@ -1452,8 +1452,8 @@ renderFlash();
 /* ================= Notícias ao vivo (RSS buscado ao abrir a aba) =================
    NEWS_ITEMS abaixo é só a reserva exibida enquanto a busca não termina
    ou se ela falhar; a lista principal vem dos feeds em NEWS_FEEDS. */
-var NEWS_AS_OF = "20/12/2026, às 01:42 (horário de São Paulo)";
-var NEWS_ITEMS = [{"title": "O que fazer se seus dados vazaram em ataque hacker a empresas online", "link": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/20/o-que-fazer-se-seus-dados-vazaram-em-ataque-hacker-a-empresas-online.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "ANPD recebeu mais de mil comunicações de incidentes de segurança em 2026 Getty Images via BBC Nos últimos meses, empresas de diferentes setores em vários países comunicaram ataques hackers que podem ter exposto dados pes", "date": 1797735601000}, {"title": "Adiar reforma tributária por dois meses só traz prejuízos, diz Hauly, do Podemos", "link": "https://www.infomoney.com.br/politica/adiar-reforma-tributaria-por-dois-meses-so-traz-prejuizos-diz-hauly-do-podemos/", "source": "InfoMoney", "cat": "negocios", "desc": "\"Fomos pegos de surpresa\", disse o deputado Luiz Carlos Hauly, que é um dos idealizadores da Reforma The post Adiar reforma tributária por dois meses só traz prejuízos, diz Hauly, do Podemos appeared first on InfoMoney .", "date": 1797721740000}, {"title": "Lula publica MP para viabilizar acordo de socorro ao BRB homologado pelo STF", "link": "https://www.infomoney.com.br/mercados/lula-publica-mp-para-viabilizar-acordo-de-socorro-ao-brb-homologado-pelo-stf/", "source": "InfoMoney", "cat": "negocios", "desc": "Medida autoriza empréstimo de R$ 3 bilhões da Caixa ao banco e estabelece contrapartidas do Distrito Federal The post Lula publica MP para viabilizar acordo de socorro ao BRB homologado pelo STF appeared first on InfoMon", "date": 1797719400000}, {"title": "4 carros híbridos e elétricos usados que custam a partir de R$ 55 mil", "link": "https://canaltech.com.br/carros/4-carros-hibridos-e-eletricos-usados-que-custam-a-partir-de-r-55-mil/", "source": "Canaltech", "cat": "tech", "desc": "4 carros híbridos e elétricos usados que custam a partir de R$ 55 mil Entrar no mundo dos carros eletrificados não exige necessariamente comprar um modelo zero-km. O mercado de usados já oferece alternativas com pelo men", "date": 1797717840000}, {"title": "Raízen contrata Moelis e Citi para vender unidade de distribuição de combustíveis", "link": "https://www.infomoney.com.br/mercados/raizen-contrata-moelis-e-citi-para-vender-unidade-de-distribuicao-de-combustiveis/", "source": "InfoMoney", "cat": "negocios", "desc": "Os bancos e a Raízen já chegaram a um acordo sobre a contratação, que ainda precisa ser assinada, ‌disse uma das fontes The post Raízen contrata Moelis e Citi para vender unidade de distribuição de combustíveis appeared ", "date": 1797717000000}, {"title": "10 jogos que provam que o Switch 2 está \"no nível\" do PS5 e XBOX", "link": "https://canaltech.com.br/games/jogos-que-colocam-switch-2-nivel-ps5-xbox/", "source": "Canaltech", "cat": "tech", "desc": "10 jogos que provam que o Switch 2 está \"no nível\" do PS5 e XBOX Ainda que o Switch fosse subestimado, a Nintendo trabalhou intensamente para trazer o Switch 2 como uma opção viável para os maiores lançamentos e títulos ", "date": 1797714000000}, {"title": "Merch de evento vira símbolo de pertencimento; Evo Brazil entra na disputa com jersey numerada", "link": "https://olhardigital.com.br/2026/12/19/games-e-consoles/merch-eventos-games-bgs-ccxp-evo-brazil-jersey/", "source": "Olhar Digital", "cat": "tech", "desc": "Os grandes eventos de games e cultura pop do Brasil já não vendem apenas ingresso. Eventos como Brasil Game Show (BGS), CCXP, gamescom latam e Retrocon mantêm produtos oficiais próprios, de camisetas e canecas a pins, ki", "date": 1797714000000}, {"title": "Falha na missão BepiColombo ameaça operações em Mercúrio", "link": "https://olhardigital.com.br/2026/12/19/ciencia-e-espaco/falha-na-missao-bepicolombo-ameaca-operacoes-em-mercurio/", "source": "Olhar Digital", "cat": "tech", "desc": "Escudo solar que deveria ter sido descartado permanece preso à espaçonave BepiColombo e pode afetar a investigação de Mercúrio pela missão O post Falha na missão BepiColombo ameaça operações em Mercúrio apareceu primeiro", "date": 1797710641000}, {"title": "\"Família X\" irá muito além do Argo no Brasil; saiba o que vem por aí", "link": "https://canaltech.com.br/carros/familia-x-ira-muito-alem-do-argo-no-brasil-saiba-o-que-vem-por-ai/", "source": "Canaltech", "cat": "tech", "desc": "\"Família X\" irá muito além do Argo no Brasil; saiba o que vem por aí O Fiat Argo X é apenas o primeiro passo de uma renovação que promete mudar boa parte da linha nacional da marca. O compacto estreou uma nova base e uma", "date": 1797710520000}, {"title": "ChatGPT: como desativar a troca automática de modelos e monitorar seu limite de uso", "link": "https://canaltech.com.br/inteligencia-artificial/chatgpt-como-desativar-troca-automatica-de-modelos-monitorar-limite-uso/", "source": "Canaltech", "cat": "tech", "desc": "ChatGPT: como desativar a troca automática de modelos e monitorar seu limite de uso O ChatGPT passou a selecionar automaticamente níveis mais avançados de raciocínio para responder a perguntas complexas após a integração", "date": 1797708600000}, {"title": "Ainda vale a pena comprar Galaxy Watch 8 Classic em 2026? Veja quanto pagar", "link": "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar/", "source": "Canaltech", "cat": "tech", "desc": "Ainda vale a pena comprar Galaxy Watch 8 Classic em 2026? Veja quanto pagar O Galaxy Watch 8 Classic é o relógio mais recente da Samsung com a tradicional coroa giratória física. Em 2026, a sul-coreana voltou a apostar n", "date": 1797706800000}, {"title": "O que é o Infinity Vision nos cinemas?", "link": "https://canaltech.com.br/entretenimento/o-que-e-o-infinity-vision-nos-cinemas/", "source": "Canaltech", "cat": "tech", "desc": "O que é o Infinity Vision nos cinemas? Desde que Vingadores: Ultimato Encore chegou aos cinemas, uma nova experiência cinematográfica anda circulando pelas salas de cinema de todo o mundo: o Infinity Vision . A certifica", "date": 1797705000000}, {"title": "Como ferramenta de IA está turbinando ataques hackers: 'Caos na cibersegurança chegou'", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/19/como-ferramenta-de-ia-esta-turbinando-ataques-hackers-caos-na-ciberseguranca-chegou.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "A Austrália foi um dos países a registrar ataques cibernéticos que elevaram a temperatura de refrigeradores de supermercados Asanka Ratnayake/Getty Images via BBC Observe a imagem abaixo. Cada logotipo representa uma org", "date": 1797703555000}, {"title": "Como acontece o burn-in em monitores OLED e como evitá-lo?", "link": "https://canaltech.com.br/hardware/burn-in-monitores-como-acontece-como-evitar/", "source": "Canaltech", "cat": "tech", "desc": "Como acontece o burn-in em monitores OLED e como evitá-lo? A popularização dos monitores OLED no mercado brasileiro (na medida do possível) transformou o padrão de qualidade visual tanto para jogos quanto para edição pro", "date": 1797703200000}, {"title": "GTA VI chegou: aproveite as melhores ofertas de jogos Xbox agora", "link": "https://olhardigital.com.br/2026/12/19/reviews/gta-vi-chegou-aproveite-as-melhores-ofertas-de-jogos-xbox-agora/", "source": "Olhar Digital", "cat": "tech", "desc": "Se você é fã de Xbox, esta é uma boa hora para renovar a biblioteca de jogos. Reunimos três opções em destaque na Amazon — de um dos lançamentos mais aguardados dos últimos anos a um clássico que agrada toda a família. C", "date": 1797702647000}, {"title": "Regulação dos streamings pode deixar Netflix, Prime Video e Disney+ mais caros?", "link": "https://canaltech.com.br/entretenimento/regulacao-dos-streamings-pode-deixar-netflix-prime-video-disney-mais-caros/", "source": "Canaltech", "cat": "tech", "desc": "Regulação dos streamings pode deixar Netflix, Prime Video e Disney+ mais caros? Após anos de espera, o Senado Federal finalmente aprovou o PL 2.331/2022, o projeto de lei que regula os serviços de streaming no Brasil . A", "date": 1797701405000}, {"title": "Wolverine, Spider-Man e mais: seleção de jogos PS5 imperdíveis na Amazon", "link": "https://olhardigital.com.br/2026/12/19/reviews/wolverine-spider-man-e-mais-selecao-de-jogos-ps5-imperdiveis-na-amazon/", "source": "Olhar Digital", "cat": "tech", "desc": "O catálogo do PlayStation 5 tem opções para todos os gostos, e a Amazon reúne agora uma seleção com três títulos que valem muito a atenção: de aventuras com heróis da Marvel até o futebol mais realista do mercado. São jo", "date": 1797701147000}, {"title": "Chuva de meteoros Geminídeas atinge a superfície da Lua – veja imagens", "link": "https://olhardigital.com.br/2026/12/19/ciencia-e-espaco/chuva-de-meteoros-geminideas-atinge-a-superficie-da-lua-veja-imagens/", "source": "Olhar Digital", "cat": "tech", "desc": "Astrônomo amador registra três impactos de fragmentos das Geminídeas na Lua. Os choques produziram clarões na superfície lunar O post Chuva de meteoros Geminídeas atinge a superfície da Lua – veja imagens apareceu primei", "date": 1797700968000}, {"title": "Tablets em promoção: veja uma seleção com ótimas opções para comprar agora", "link": "https://olhardigital.com.br/2026/12/19/reviews/tablets-em-promocao-veja-uma-selecao-com-otimas-opcoes-para-comprar-agora-2/", "source": "Olhar Digital", "cat": "tech", "desc": "Seja para estudar, trabalhar ou entreter, um bom tablet faz toda a diferença no dia a dia. Separamos três opções em oferta na Amazon que valem a atenção — com perfis variados, do modelo compacto e acessível ao queridinho", "date": 1797699647000}, {"title": "A matemática implacável do venture capital: por que seu pitch precisa provar, na primeira página, que pode retornar um fundo inteiro", "link": "https://startupi.com.br/como-vcs-tomam-decisoes-lei-potencia-fundraising/", "source": "Startupi", "cat": "negocios", "desc": "Startupi A matemática implacável do venture capital: por que seu pitch precisa provar, na primeira página, que pode retornar um fundo inteiro Um investidor que fez 148 versões do próprio pitch deck antes de virar VC expõ", "date": 1797676511000}, {"title": "BRB obtém empréstimo de R$ 3 bilhões da Caixa Econômica Federal", "link": "https://startupi.com.br/brb-obtem-emprestimo-de-r-3-bilhoes-da-caixa-economica-federal/", "source": "Startupi", "cat": "negocios", "desc": "Startupi BRB obtém empréstimo de R$ 3 bilhões da Caixa Econômica Federal Acordo homologado pelo Supremo Tribunal Federal mantém o banco sob o controle do Governo do Distrito Federal e estabelece prazo de dez anos para a ", "date": 1797675235000}, {"title": "Como proteger seus dados pessoais ao comprar uma viagem de férias pela internet", "link": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/19/como-proteger-seus-dados-pessoais-ao-comprar-uma-viagem-de-ferias-pela-internet.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Como proteger contas com gerenciadores de senha e chaves de acesso De supermercados e bancos até agências governamentais, a recente onda de ciberataques trouxe questões alarmantes sobre a verdadeira segurança dos nossos ", "date": 1797667200000}, {"title": "Seu chefe pode ler suas conversas com o ChatGPT? Entenda os limites do monitoramento", "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/19/seu-chefe-pode-ler-suas-conversas-com-o-chatgpt-entenda-os-limites-do-monitoramento.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Gravidez, mulher grávida. Reprodução/DPESP A Justiça do Trabalho de São Paulo manteve a demissão por justa causa de uma funcionária grávida que apresentou uma declaração médica adulterada para justificar uma falta. Duran", "date": 1797660001000}, {"title": "Garmin Forerunner 70 tem 32% de desconto em até 10x na Amazon", "link": "https://tecnoblog.net/achados/garmin-forerunner-70-tem-32-de-desconto-em-ate-10x-na-amazon/", "source": "Tecnoblog", "cat": "tech", "desc": "Novo smartwatch da Garmin voltado principalmente para corredores traz tela AMOLED, bateria para até 13 dias, métricas de desempenho e recursos para recuperação Garmin Forerunner 70 tem 32% de desconto em até 10x na Amazo", "date": 1797630478000}, {"title": "Demora na regulamentação do Redata ameaça US$ 15 bilhões em investimentos em data centers no Brasil", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/18/demora-na-regulamentacao-do-redata-ameaca-us-15-bilhoes-em-investimentos-em-data-centers-no-brasil.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Projeto do data center em Campinas (SP) Terranova O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. Outros US$ 10 bilhões ", "date": 1797630012000}, {"title": "Novo Echo Dot com Alexa sai R$ 300 mais barato em até 10x com cupom", "link": "https://tecnoblog.net/achados/novo-echo-dot-com-alexa-sai-r-300-mais-barato-em-ate-10x-com-cupom/", "source": "Tecnoblog", "cat": "tech", "desc": "Echo Dot (2026) com alto-falante potente recebe ótimo desconto com opção de pagamento parcelado na Amazon Novo Echo Dot com Alexa sai R$ 300 mais barato em até 10x com cupom", "date": 1797627127000}, {"title": "Chega pro Natal: Galaxy Z Fold 8 atinge menor preço que já vimos", "link": "https://tecnoblog.net/achados/chega-pro-natal-galaxy-z-fold-8-atinge-menor-preco-que-ja-vimos/", "source": "Tecnoblog", "cat": "tech", "desc": "Galaxy Z Fold 8 (256 GB) traz alto desempenho, bateria de longa duração e novo formato passaporte; oferta de hoje no Mercado Livre supera até a Black Friday Chega pro Natal: Galaxy Z Fold 8 atinge menor preço que já vimo", "date": 1797626443000}, {"title": "Melhor monitor de 27 polegadas curvo em 2026: 10 modelos para maior imersão", "link": "https://tecnoblog.net/guias/monitor-27-polegadas-curvo/", "source": "Tecnoblog", "cat": "tech", "desc": "De monitores QHD de 165Hz a telas competitivas de até 300Hz, veja os os prós e contras dos principais monitores curvos de 27 polegadas à venda no Brasil em 2026 Melhor monitor de 27 polegadas curvo em 2026: 10 modelos pa", "date": 1797625589000}, {"title": "Melhor headset em 2026: 10 modelos para trabalho ou lazer", "link": "https://tecnoblog.net/guias/melhor-headset/", "source": "Tecnoblog", "cat": "tech", "desc": "Encontre o headset ideal para reuniões, atendimento, home office ou jogos; guia reúne modelos que entregam boa qualidade de som, microfone e conforto Melhor headset em 2026: 10 modelos para trabalho ou lazer", "date": 1797624853000}, {"title": "PS5 vai bem e Sony não tem pressa para lançar o PS6, diz CEO", "link": "https://tecnoblog.net/noticias/ps5-vai-bem-e-sony-nao-tem-pressa-para-lancar-o-ps6-diz-ceo/", "source": "Tecnoblog", "cat": "tech", "desc": "Hiroki Totoki afirmou que o PlayStation 5 chegou a 100 milhões de unidades vendidas. Sucessor segue sem previsão. PS5 vai bem e Sony não tem pressa para lançar o PS6, diz CEO", "date": 1797624169000}, {"title": "Como ver os livros do Kindle+ (antigo Kindle Unlimited)", "link": "https://tecnoblog.net/responde/como-encontrar-livros-disponiveis-do-kindle-unlimited/", "source": "Tecnoblog", "cat": "tech", "desc": "A Amazon oferece dois meios de checar os livros do Kindle+: como acessar a página individual do título ou explorar a vitrine de obras disponíveis para os assinantes Como ver os livros do Kindle+ (antigo Kindle Unlimited)", "date": 1797622494000}, {"title": "As pessoas querem muito tirar este bonequinho do WhatsApp, mas a Meta não deixa", "link": "https://tecnoblog.net/noticias/brasileiros-querem-tirar-o-muse-do-whatsapp-mas-a-meta-nao-deixa/", "source": "Tecnoblog", "cat": "tech", "desc": "Ícone do agente de IA Muse aparece até para quem nunca ativou o recurso. Busca pelo assunto disparou mais de 5.000%. As pessoas querem muito tirar este bonequinho do WhatsApp, mas a Meta não deixa", "date": 1797622200000}, {"title": "EUA colocam unidade da Megaspeed, pivô de escândalo da Nvidia, em lista de restrições", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/18/eua-colocam-unidade-da-megaspeed-pivo-de-escandalo-da-nvidia-em-lista-de-restricoes.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Megaspeed Reprodução/TV Globo Os Estados Unidos incluíram nesta sexta-feira (18) 47 empresas em sua lista de restrições comerciais. Entre elas, está uma unidade indonésia da Megaspeed, empresa de nuvem sediada em Singapu", "date": 1797622006000}, {"title": "Elizabeth Holmes pede anulação da condenação por fraude nos EUA", "link": "https://g1.globo.com/mundo/noticia/2026/12/18/elizabeth-holmes-pede-anulacao-condenacao-fraude.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Elizabeth Holmes em cena de 'Tudo pode ser visto' Divulgação Elizabeth Holmes, fundadora de uma startup do Vale do Silício que caiu em desgraça, pediu na quinta-feira (17) a anulação de sua condenação por quatro acusaçõe", "date": 1797587519000}, {"title": "Presidente do IBGE defende criação de “big tech pública” reunindo quatro estatais para proteger dados", "link": "https://startupi.com.br/marcio-pochmann-defende-criacao-big-tech-publica-brasileira/", "source": "Startupi", "cat": "negocios", "desc": "Startupi Presidente do IBGE defende criação de “big tech pública” reunindo quatro estatais para proteger dados Marcio Pochmann alerta que 78% das informações brasileiras são armazenadas por empresas estrangeiras e propõe", "date": 1797584400000}, {"title": "Como a regulação global transforma climate techs em infraestrutura obrigatória do comércio exterior brasileiro", "link": "https://startupi.com.br/como-a-regulacao-global-transforma-climate-techs-em-infraestrutura-obrigatoria-do-comercio-exterior-brasileiro/", "source": "Startupi", "cat": "negocios", "desc": "Startupi Como a regulação global transforma climate techs em infraestrutura obrigatória do comércio exterior brasileiro Com exigências europeias como EUDR e CBAM avançando em 2027, startups de monitoramento por satélite,", "date": 1797584400000}, {"title": "Emendas recordes no Orçamento de 2027, corte na projeção do PIB e caso Deltan em aberto", "link": "https://startupi.com.br/emendas-recordes-no-orcamento-de-2027-corte-na-projecao-do-pib-e-caso-deltan-em-aberto/", "source": "Startupi", "cat": "negocios", "desc": "Startupi Emendas recordes no Orçamento de 2027, corte na projeção do PIB e caso Deltan em aberto Congresso aprova Orçamento e reajustes salariais, Banco Central reduz estimativa de crescimento para 0,7%, dólar recua a R$", "date": 1797584030000}, {"title": "Com aporte de R$ 3 milhões, TechFX lança contabilidade integrada ao câmbio para profissionais que atuam no exterior", "link": "https://startupi.com.br/techfx-lanca-contabilidade-integrada-ao-cambio-para-pj/", "source": "Startupi", "cat": "negocios", "desc": "Startupi Com aporte de R$ 3 milhões, TechFX lança contabilidade integrada ao câmbio para profissionais que atuam no exterior Nova vertical automatiza emissão de notas fiscais e apuração tributária a partir de recebimento", "date": 1797580680000}, {"title": "ContrataPJ centraliza gestão de prestadores pessoa jurídica para empresas com até 10 mil profissionais na base", "link": "https://startupi.com.br/contratapj-plataforma-gestao-profissionais-pj-empresas/", "source": "Startupi", "cat": "negocios", "desc": "Startupi ContrataPJ centraliza gestão de prestadores pessoa jurídica para empresas com até 10 mil profissionais na base Diante do avanço de 7,1 milhões de trabalhadores por conta própria com CNPJ no Brasil, HR-tech reúne", "date": 1797580680000}, {"title": "Com a Selic a 13,75%, por que ainda apostar em startups?", "link": "https://startupi.com.br/com-a-selic-a-1375-por-que-ainda-apostar-em-startups/", "source": "Startupi", "cat": "negocios", "desc": "Startupi Com a Selic a 13,75%, por que ainda apostar em startups? Por Fábio Aloi, especialista em governança e expansão internacional de negócios, é Senior Advisor e membro do conselho da Ornare O post Com a Selic a 13,7", "date": 1797580620000}];
+var NEWS_AS_OF = "20/12/2026, às 01:59 (horário de São Paulo)";
+var NEWS_ITEMS = [{"title": "O que fazer se seus dados vazaram em ataque hacker a empresas online", "link": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/20/o-que-fazer-se-seus-dados-vazaram-em-ataque-hacker-a-empresas-online.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "ANPD recebeu mais de mil comunicações de incidentes de segurança em 2026 Getty Images via BBC Nos últimos meses, empresas de diferentes setores em vários países comunicaram ataques hackers que podem ter exposto dados…", "date": 1797735601000}, {"title": "CBF divulga tabela completa do Brasileirão 2027; veja os jogos da primeira rodada", "link": "https://www.infomoney.com.br/esportes/cbf-divulga-tabela-completa-do-brasileirao-2027-veja-os-jogos-da-primeira-rodada/", "source": "InfoMoney", "cat": "negocios", "desc": "O primeiro clássico paulista vai acontecer na 5ª rodada, marcada para os dias 10 e 11 de março (quarta e quinta-feira). O São Paulo vai receber o Corinthians no MorumBis The post CBF divulga tabela completa do Brasile…", "date": 1797722400000}, {"title": "Adiar reforma tributária por dois meses só traz prejuízos, diz Hauly, do Podemos", "link": "https://www.infomoney.com.br/politica/adiar-reforma-tributaria-por-dois-meses-so-traz-prejuizos-diz-hauly-do-podemos/", "source": "InfoMoney", "cat": "negocios", "desc": "\"Fomos pegos de surpresa\", disse o deputado Luiz Carlos Hauly, que é um dos idealizadores da Reforma The post Adiar reforma tributária por dois meses só traz prejuízos, diz Hauly, do Podemos appeared first on InfoMoney .", "date": 1797721740000}, {"title": "Torcedores italianos comemoram o título histórico de Antonelli na F1 em Imola", "link": "https://www.infomoney.com.br/mercados/torcedores-italianos-comemoram-o-titulo-historico-de-antonelli-na-f1-em-imola/", "source": "InfoMoney", "cat": "negocios", "desc": "Seu triunfo também pôs fim à espera de 73 anos da Itália ​por um campeão mundial de Fórmula 1 The post Torcedores italianos comemoram o título histórico de Antonelli na F1 em Imola appeared first on InfoMoney .", "date": 1797720300000}, {"title": "Lula publica MP para viabilizar acordo de socorro ao BRB homologado pelo STF", "link": "https://www.infomoney.com.br/mercados/lula-publica-mp-para-viabilizar-acordo-de-socorro-ao-brb-homologado-pelo-stf/", "source": "InfoMoney", "cat": "negocios", "desc": "Medida autoriza empréstimo de R$ 3 bilhões da Caixa ao banco e estabelece contrapartidas do Distrito Federal The post Lula publica MP para viabilizar acordo de socorro ao BRB homologado pelo STF appeared first on Info…", "date": 1797719400000}, {"title": "4 carros híbridos e elétricos usados que custam a partir de R$ 55 mil", "link": "https://canaltech.com.br/carros/4-carros-hibridos-e-eletricos-usados-que-custam-a-partir-de-r-55-mil/", "source": "Canaltech", "cat": "tech", "desc": "Entrar no mundo dos carros eletrificados não exige necessariamente comprar um modelo zero-km. O mercado de usados já oferece alternativas com pelo menos três anos de fabricação, incluindo híbridos e elétricos que cust…", "date": 1797717840000}, {"title": "Raízen contrata Moelis e Citi para vender unidade de distribuição de combustíveis", "link": "https://www.infomoney.com.br/mercados/raizen-contrata-moelis-e-citi-para-vender-unidade-de-distribuicao-de-combustiveis/", "source": "InfoMoney", "cat": "negocios", "desc": "Os bancos e a Raízen já chegaram a um acordo sobre a contratação, que ainda precisa ser assinada, ‌disse uma das fontes The post Raízen contrata Moelis e Citi para vender unidade de distribuição de combustíveis appear…", "date": 1797717000000}, {"title": "STF marca audiência sobre Brumadinho", "link": "https://www.infomoney.com.br/mercados/stf-marca-audiencia-sobre-brumadinho/", "source": "InfoMoney", "cat": "negocios", "desc": "O ministro Gilmar Mendes pediu informações à Vale sobre o estágio das indenizações individuais, a situação socioeconômica das comunidades atingidas e o andamento das demais medidas previstas no acordo The post STF mar…", "date": 1797715560000}, {"title": "CNI, CNC, CNA e CNT: Adiamento da tributária contribui para transição mais segura", "link": "https://www.infomoney.com.br/economia/cni-cnc-cna-e-cnt-adiamento-da-tributaria-contribui-para-transicao-mais-segura/", "source": "InfoMoney", "cat": "negocios", "desc": "Na avaliação das entidades, a decisão anunciada hoje pela Fazenda contribui para mitigar riscos e evitar prejuízos às atividades produtivas já nos primeiros dias de 2027 The post CNI, CNC, CNA e CNT: Adiamento da trib…", "date": 1797715500000}, {"title": "10 jogos que provam que o Switch 2 está \"no nível\" do PS5 e XBOX", "link": "https://canaltech.com.br/games/jogos-que-colocam-switch-2-nivel-ps5-xbox/", "source": "Canaltech", "cat": "tech", "desc": "Ainda que o Switch fosse subestimado, a Nintendo trabalhou intensamente para trazer o Switch 2 como uma opção viável para os maiores lançamentos e títulos da atual geração . Mesmo com esses avanços, há quem insista no…", "date": 1797714000000}, {"title": "Merch de evento vira símbolo de pertencimento; Evo Brazil entra na disputa com jersey numerada", "link": "https://olhardigital.com.br/2026/12/19/games-e-consoles/merch-eventos-games-bgs-ccxp-evo-brazil-jersey/", "source": "Olhar Digital", "cat": "tech", "desc": "Os grandes eventos de games e cultura pop do Brasil já não vendem apenas ingresso. Eventos como Brasil Game Show (BGS), CCXP, gamescom latam e Retrocon mantêm produtos oficiais próprios, de camisetas e canecas a pins,…", "date": 1797714000000}, {"title": "Falha na missão BepiColombo ameaça operações em Mercúrio", "link": "https://olhardigital.com.br/2026/12/19/ciencia-e-espaco/falha-na-missao-bepicolombo-ameaca-operacoes-em-mercurio/", "source": "Olhar Digital", "cat": "tech", "desc": "Escudo solar que deveria ter sido descartado permanece preso à espaçonave BepiColombo e pode afetar a investigação de Mercúrio pela missão O post Falha na missão BepiColombo ameaça operações em Mercúrio apareceu prime…", "date": 1797710641000}, {"title": "\"Família X\" irá muito além do Argo no Brasil; saiba o que vem por aí", "link": "https://canaltech.com.br/carros/familia-x-ira-muito-alem-do-argo-no-brasil-saiba-o-que-vem-por-ai/", "source": "Canaltech", "cat": "tech", "desc": "O Fiat Argo X é apenas o primeiro passo de uma renovação que promete mudar boa parte da linha nacional da marca. O compacto estreou uma nova base e uma identidade visual que devem servir de referência para outros lanç…", "date": 1797710520000}, {"title": "ChatGPT: como desativar a troca automática de modelos e monitorar seu limite de uso", "link": "https://canaltech.com.br/inteligencia-artificial/chatgpt-como-desativar-troca-automatica-de-modelos-monitorar-limite-uso/", "source": "Canaltech", "cat": "tech", "desc": "O ChatGPT passou a selecionar automaticamente níveis mais avançados de raciocínio para responder a perguntas complexas após a integração entre o Chat e o Work. A mudança pode fazer com que usuários consumam parte do l…", "date": 1797708600000}, {"title": "Ainda vale a pena comprar Galaxy Watch 8 Classic em 2026? Veja quanto pagar", "link": "https://canaltech.com.br/smartwatch/ainda-vale-a-pena-comprar-galaxy-watch-8-classic-em-2026-veja-quanto-pagar/", "source": "Canaltech", "cat": "tech", "desc": "O Galaxy Watch 8 Classic é o relógio mais recente da Samsung com a tradicional coroa giratória física. Em 2026, a sul-coreana voltou a apostar na linha Ultra para seu modelo mais avançado e deixou a família Classic de…", "date": 1797706800000}, {"title": "O que é o Infinity Vision nos cinemas?", "link": "https://canaltech.com.br/entretenimento/o-que-e-o-infinity-vision-nos-cinemas/", "source": "Canaltech", "cat": "tech", "desc": "Desde que Vingadores: Ultimato Encore chegou aos cinemas, uma nova experiência cinematográfica anda circulando pelas salas de cinema de todo o mundo: o Infinity Vision . A certificação foi criada pela Disney como um s…", "date": 1797705000000}, {"title": "Como ferramenta de IA está turbinando ataques hackers: 'Caos na cibersegurança chegou'", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/19/como-ferramenta-de-ia-esta-turbinando-ataques-hackers-caos-na-ciberseguranca-chegou.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "A Austrália foi um dos países a registrar ataques cibernéticos que elevaram a temperatura de refrigeradores de supermercados Asanka Ratnayake/Getty Images via BBC Observe a imagem abaixo. Cada logotipo representa uma…", "date": 1797703555000}, {"title": "Como acontece o burn-in em monitores OLED e como evitá-lo?", "link": "https://canaltech.com.br/hardware/burn-in-monitores-como-acontece-como-evitar/", "source": "Canaltech", "cat": "tech", "desc": "A popularização dos monitores OLED no mercado brasileiro (na medida do possível) transformou o padrão de qualidade visual tanto para jogos quanto para edição profissional, entregando pretos profundos, contraste pratic…", "date": 1797703200000}, {"title": "GTA VI chegou: aproveite as melhores ofertas de jogos Xbox agora", "link": "https://olhardigital.com.br/2026/12/19/reviews/gta-vi-chegou-aproveite-as-melhores-ofertas-de-jogos-xbox-agora/", "source": "Olhar Digital", "cat": "tech", "desc": "Se você é fã de Xbox, esta é uma boa hora para renovar a biblioteca de jogos. Reunimos três opções em destaque na Amazon — de um dos lançamentos mais aguardados dos últimos anos a um clássico que agrada toda a família…", "date": 1797702647000}, {"title": "Regulação dos streamings pode deixar Netflix, Prime Video e Disney+ mais caros?", "link": "https://canaltech.com.br/entretenimento/regulacao-dos-streamings-pode-deixar-netflix-prime-video-disney-mais-caros/", "source": "Canaltech", "cat": "tech", "desc": "Após anos de espera, o Senado Federal finalmente aprovou o PL 2.331/2022, o projeto de lei que regula os serviços de streaming no Brasil . A proposta necessita de sanção presidencial e conclui uma luta do mercado audi…", "date": 1797701405000}, {"title": "Wolverine, Spider-Man e mais: seleção de jogos PS5 imperdíveis na Amazon", "link": "https://olhardigital.com.br/2026/12/19/reviews/wolverine-spider-man-e-mais-selecao-de-jogos-ps5-imperdiveis-na-amazon/", "source": "Olhar Digital", "cat": "tech", "desc": "O catálogo do PlayStation 5 tem opções para todos os gostos, e a Amazon reúne agora uma seleção com três títulos que valem muito a atenção: de aventuras com heróis da Marvel até o futebol mais realista do mercado. São…", "date": 1797701147000}, {"title": "Chuva de meteoros Geminídeas atinge a superfície da Lua – veja imagens", "link": "https://olhardigital.com.br/2026/12/19/ciencia-e-espaco/chuva-de-meteoros-geminideas-atinge-a-superficie-da-lua-veja-imagens/", "source": "Olhar Digital", "cat": "tech", "desc": "Astrônomo amador registra três impactos de fragmentos das Geminídeas na Lua. Os choques produziram clarões na superfície lunar O post Chuva de meteoros Geminídeas atinge a superfície da Lua – veja imagens apareceu pri…", "date": 1797700968000}, {"title": "Tablets em promoção: veja uma seleção com ótimas opções para comprar agora", "link": "https://olhardigital.com.br/2026/12/19/reviews/tablets-em-promocao-veja-uma-selecao-com-otimas-opcoes-para-comprar-agora-2/", "source": "Olhar Digital", "cat": "tech", "desc": "Seja para estudar, trabalhar ou entreter, um bom tablet faz toda a diferença no dia a dia. Separamos três opções em oferta na Amazon que valem a atenção — com perfis variados, do modelo compacto e acessível ao queridi…", "date": 1797699647000}, {"title": "Fones Bluetooth com boa bateria e qualidade de som em promoção na Amazon", "link": "https://olhardigital.com.br/2026/12/19/reviews/fones-bluetooth-com-boa-bateria-e-qualidade-de-som-em-promocao-na-amazon-9/", "source": "Olhar Digital", "cat": "tech", "desc": "Se você está pensando em trocar o fone de ouvido ou presentear alguém com um modelo sem fio de qualidade, a Amazon reúne agora algumas boas opções em promoção. Separamos três fones Bluetooth com características intere…", "date": 1797698147000}, {"title": "Upgrade na memória: selecionamos as melhores ofertas de RAM DDR5 para você", "link": "https://olhardigital.com.br/2026/12/19/reviews/upgrade-na-memoria-selecionamos-as-melhores-ofertas-de-ram-ddr5-para-voce/", "source": "Olhar Digital", "cat": "tech", "desc": "Se o seu computador está pedindo mais fôlego, talvez seja hora de investir em uma boa memória RAM. Separamos três opções de memórias DDR5 em oferta na Amazon que valem a atenção — seja para montar um novo setup gamer…", "date": 1797696647000}, {"title": "A matemática implacável do venture capital: por que seu pitch precisa provar, na primeira página, que pode retornar um fundo inteiro", "link": "https://startupi.com.br/como-vcs-tomam-decisoes-lei-potencia-fundraising/", "source": "Startupi", "cat": "negocios", "desc": "A matemática implacável do venture capital: por que seu pitch precisa provar, na primeira página, que pode retornar um fundo inteiro Um investidor que fez 148 versões do próprio pitch deck antes de virar VC expõe a es…", "date": 1797676511000}, {"title": "BRB obtém empréstimo de R$ 3 bilhões da Caixa Econômica Federal", "link": "https://startupi.com.br/brb-obtem-emprestimo-de-r-3-bilhoes-da-caixa-economica-federal/", "source": "Startupi", "cat": "negocios", "desc": "BRB obtém empréstimo de R$ 3 bilhões da Caixa Econômica Federal Acordo homologado pelo Supremo Tribunal Federal mantém o banco sob o controle do Governo do Distrito Federal e estabelece prazo de dez anos para a quitaç…", "date": 1797675235000}, {"title": "Como proteger seus dados pessoais ao comprar uma viagem de férias pela internet", "link": "https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/19/como-proteger-seus-dados-pessoais-ao-comprar-uma-viagem-de-ferias-pela-internet.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Como proteger contas com gerenciadores de senha e chaves de acesso De supermercados e bancos até agências governamentais, a recente onda de ciberataques trouxe questões alarmantes sobre a verdadeira segurança dos noss…", "date": 1797667200000}, {"title": "Seu chefe pode ler suas conversas com o ChatGPT? Entenda os limites do monitoramento", "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/19/seu-chefe-pode-ler-suas-conversas-com-o-chatgpt-entenda-os-limites-do-monitoramento.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Gravidez, mulher grávida. Reprodução/DPESP A Justiça do Trabalho de São Paulo manteve a demissão por justa causa de uma funcionária grávida que apresentou uma declaração médica adulterada para justificar uma falta. Du…", "date": 1797660001000}, {"title": "Garmin Forerunner 70 tem 32% de desconto em até 10x na Amazon", "link": "https://tecnoblog.net/achados/garmin-forerunner-70-tem-32-de-desconto-em-ate-10x-na-amazon/", "source": "Tecnoblog", "cat": "tech", "desc": "Novo smartwatch da Garmin voltado principalmente para corredores traz tela AMOLED, bateria para até 13 dias, métricas de desempenho e recursos para recuperação Garmin Forerunner 70 tem 32% de desconto em até 10x na Am…", "date": 1797630478000}, {"title": "Demora na regulamentação do Redata ameaça US$ 15 bilhões em investimentos em data centers no Brasil", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/18/demora-na-regulamentacao-do-redata-ameaca-us-15-bilhoes-em-investimentos-em-data-centers-no-brasil.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Projeto do data center em Campinas (SP) Terranova O Brasil perdeu cerca de US$ 5 bilhões (R$ 28,4 bilhões) em investimentos previstos para a construção de novos data centers nos últimos seis meses. Outros US$ 10 bilhõ…", "date": 1797630012000}, {"title": "Novo Echo Dot com Alexa sai R$ 300 mais barato em até 10x com cupom", "link": "https://tecnoblog.net/achados/novo-echo-dot-com-alexa-sai-r-300-mais-barato-em-ate-10x-com-cupom/", "source": "Tecnoblog", "cat": "tech", "desc": "Echo Dot (2026) com alto-falante potente recebe ótimo desconto com opção de pagamento parcelado na Amazon Novo Echo Dot com Alexa sai R$ 300 mais barato em até 10x com cupom", "date": 1797627127000}, {"title": "Chega pro Natal: Galaxy Z Fold 8 atinge menor preço que já vimos", "link": "https://tecnoblog.net/achados/chega-pro-natal-galaxy-z-fold-8-atinge-menor-preco-que-ja-vimos/", "source": "Tecnoblog", "cat": "tech", "desc": "Galaxy Z Fold 8 (256 GB) traz alto desempenho, bateria de longa duração e novo formato passaporte; oferta de hoje no Mercado Livre supera até a Black Friday Chega pro Natal: Galaxy Z Fold 8 atinge menor preço que já v…", "date": 1797626443000}, {"title": "Melhor monitor de 27 polegadas curvo em 2026: 10 modelos para maior imersão", "link": "https://tecnoblog.net/guias/monitor-27-polegadas-curvo/", "source": "Tecnoblog", "cat": "tech", "desc": "De monitores QHD de 165Hz a telas competitivas de até 300Hz, veja os os prós e contras dos principais monitores curvos de 27 polegadas à venda no Brasil em 2026 Melhor monitor de 27 polegadas curvo em 2026: 10 modelos…", "date": 1797625589000}, {"title": "Melhor headset em 2026: 10 modelos para trabalho ou lazer", "link": "https://tecnoblog.net/guias/melhor-headset/", "source": "Tecnoblog", "cat": "tech", "desc": "Encontre o headset ideal para reuniões, atendimento, home office ou jogos; guia reúne modelos que entregam boa qualidade de som, microfone e conforto Melhor headset em 2026: 10 modelos para trabalho ou lazer", "date": 1797624853000}, {"title": "PS5 vai bem e Sony não tem pressa para lançar o PS6, diz CEO", "link": "https://tecnoblog.net/noticias/ps5-vai-bem-e-sony-nao-tem-pressa-para-lancar-o-ps6-diz-ceo/", "source": "Tecnoblog", "cat": "tech", "desc": "Hiroki Totoki afirmou que o PlayStation 5 chegou a 100 milhões de unidades vendidas. Sucessor segue sem previsão. PS5 vai bem e Sony não tem pressa para lançar o PS6, diz CEO", "date": 1797624169000}, {"title": "Como ver os livros do Kindle+ (antigo Kindle Unlimited)", "link": "https://tecnoblog.net/responde/como-encontrar-livros-disponiveis-do-kindle-unlimited/", "source": "Tecnoblog", "cat": "tech", "desc": "A Amazon oferece dois meios de checar os livros do Kindle+: como acessar a página individual do título ou explorar a vitrine de obras disponíveis para os assinantes Como ver os livros do Kindle+ (antigo Kindle Unlimited)", "date": 1797622494000}, {"title": "As pessoas querem muito tirar este bonequinho do WhatsApp, mas a Meta não deixa", "link": "https://tecnoblog.net/noticias/brasileiros-querem-tirar-o-muse-do-whatsapp-mas-a-meta-nao-deixa/", "source": "Tecnoblog", "cat": "tech", "desc": "Ícone do agente de IA Muse aparece até para quem nunca ativou o recurso. Busca pelo assunto disparou mais de 5.000%. As pessoas querem muito tirar este bonequinho do WhatsApp, mas a Meta não deixa", "date": 1797622200000}, {"title": "EUA colocam unidade da Megaspeed, pivô de escândalo da Nvidia, em lista de restrições", "link": "https://g1.globo.com/tecnologia/noticia/2026/12/18/eua-colocam-unidade-da-megaspeed-pivo-de-escandalo-da-nvidia-em-lista-de-restricoes.ghtml", "source": "G1 Tecnologia", "cat": "tech", "desc": "Megaspeed Reprodução/TV Globo Os Estados Unidos incluíram nesta sexta-feira (18) 47 empresas em sua lista de restrições comerciais. Entre elas, está uma unidade indonésia da Megaspeed, empresa de nuvem sediada em Sing…", "date": 1797622006000}];
 var NEWS_FILTERS = [
  ["tudo","Tudo"],["tech","Tecnologia"],["dados","Dados & IA"],
  ["negocios","Negócios & e-commerce"],["carreira","Carreira"]
@@ -1511,7 +1511,7 @@ var NEWS_FEEDS = [
  { name: "InfoMoney", url: "https://www.infomoney.com.br/feed/", cat: "negocios" },
  { name: "Startupi", url: "https://startupi.com.br/feed/", cat: "negocios" }
 ];
-var NEWS_JUNK = /loteria|mega-sena|lotof[aá]cil|quina|timemania|dupla sena|hor[oó]scopo|resultado do sorteio/i;
+var NEWS_JUNK = /loteria|mega-sena|lotof[aá]cil|quina|timemania|dupla sena|dia de sorte|lotomania|super sete|hor[oó]scopo|resultado do sorteio|concurso \d+ sorteado/i;
 var newsLoading = false, newsLiveAt = 0;
 function stripHtml(s) {
  /* DOMParser cria um documento inerte: o HTML do feed não executa nem carrega recursos. */
@@ -1547,24 +1547,35 @@ function fetchWithTimeout(url, ms) {
  clearTimeout(timer); return r;
  }, function (e) { clearTimeout(timer); throw e; });
 }
-function fetchFeedJson(feed) {
- var api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url);
- return fetchWithTimeout(api, 12000).then(function (r) {
- if (!r.ok) throw new Error("HTTP " + r.status);
- return r.json();
- }).then(function (data) {
+function itemsFromJson(feed, data) {
  if (!data || data.status !== "ok" || !data.items || !data.items.length) throw new Error("feed vazio");
- return data.items.map(function (it) {
+ var out = data.items.map(function (it) {
  return newsItem(feed, it.title, it.link, it.pubDate, it.description);
  }).filter(Boolean).slice(0, 8);
- });
+ if (!out.length) throw new Error("feed vazio");
+ return out;
+}
+function fetchFeedJson(feed) {
+ var api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url);
+ return fetchWithTimeout(api, 9000).then(function (r) {
+ if (!r.ok) throw new Error("HTTP " + r.status);
+ return r.json();
+ }).then(function (data) { return itemsFromJson(feed, data); });
 }
 function fetchFeedXml(feed) {
  var api = "https://api.allorigins.win/raw?url=" + encodeURIComponent(feed.url);
- return fetchWithTimeout(api, 12000).then(function (r) {
+ return fetchWithTimeout(api, 8000).then(function (r) {
  if (!r.ok) throw new Error("HTTP " + r.status);
  return r.text();
- }).then(function (text) {
+ }).then(function (text) { return itemsFromXml(feed, text); });
+}
+function fetchFeedDirect(feed) {
+ return fetchWithTimeout(feed.url, 8000).then(function (r) {
+ if (!r.ok) throw new Error("HTTP " + r.status);
+ return r.text();
+ }).then(function (text) { return itemsFromXml(feed, text); });
+}
+function itemsFromXml(feed, text) {
  var doc = new DOMParser().parseFromString(text, "text/xml");
  var nodes = doc.querySelectorAll("item, entry");
  var out = [];
@@ -1579,10 +1590,52 @@ function fetchFeedXml(feed) {
  });
  if (!out.length) throw new Error("feed vazio");
  return out.slice(0, 8);
+}
+/* Primeira rota que responder vence; as outras são ignoradas. */
+function firstOk(promises) {
+ return new Promise(function (resolve, reject) {
+ var pending = promises.length, lastErr = null;
+ if (!pending) { reject(new Error("sem rotas")); return; }
+ promises.forEach(function (p) {
+ p.then(resolve, function (e) {
+ lastErr = e;
+ if (--pending === 0) reject(lastErr || new Error("todas as rotas falharam"));
+ });
+ });
  });
 }
 function fetchFeed(feed) {
- return fetchFeedJson(feed).catch(function () { return fetchFeedXml(feed); });
+ return fetchFeedJson(feed)
+ .catch(function () {
+ return firstOk([fetchFeedDirect(feed), fetchFeedXml(feed)]);
+ });
+}
+var NEWS_CACHE_KEY = "jornal-estudo-ti-news-v1";
+var newsFallbackLabel = NEWS_AS_OF;
+function newsCacheSave(items) {
+ try {
+ localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ at: Date.now(), items: items }));
+ } catch (e) { /* sem espaço ou sem permissão: segue sem cache */ }
+}
+function newsCacheLoad() {
+ try {
+ var raw = localStorage.getItem(NEWS_CACHE_KEY);
+ if (!raw) return null;
+ var data = JSON.parse(raw);
+ if (!data || !data.items || !data.items.length || !data.at) return null;
+ var ok = data.items.filter(function (it) {
+ return it && it.title && /^https?:\/\//i.test(it.link || "");
+ });
+ return ok.length ? { at: data.at, items: ok } : null;
+ } catch (e) { return null; }
+}
+function mergeNews(results) {
+ var seen = {}, merged = [];
+ results.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (it) {
+ var key = it.link || it.title;
+ if (!seen[key]) { seen[key] = true; merged.push(it); }
+ });
+ return merged.slice(0, 40);
 }
 function loadNews(force) {
  if (newsLoading) return;
@@ -1592,37 +1645,62 @@ function loadNews(force) {
  var status = document.getElementById("news-updated");
  btn.disabled = true; btn.textContent = "Buscando…";
  status.textContent = "Buscando manchetes agora…";
- var results = [], okCount = 0;
+ var results = [], okCount = 0, settled = 0;
+ function attempt() {
+ results = []; okCount = 0; settled = 0;
  var jobs = NEWS_FEEDS.map(function (feed, i) {
- return new Promise(function (resolve) { setTimeout(resolve, i * 220); })
+ return new Promise(function (resolve) { setTimeout(resolve, i * 150); })
  .then(function () { return fetchFeed(feed); })
- .then(function (items) { okCount++; results = results.concat(items); })
- .catch(function () { /* fonte fora do ar: as outras continuam */ });
+ .then(function (items) {
+ okCount++; settled++;
+ results = results.concat(items);
+ /* Mostra o que já chegou, sem esperar as fontes lentas. */
+ newsItems = mergeNews(results);
+ renderNews();
+ if (settled < NEWS_FEEDS.length) {
+ status.textContent = "Buscando manchetes agora… " + okCount + " de " +
+ NEWS_FEEDS.length + " fontes já responderam.";
+ }
+ })
+ .catch(function () { settled++; /* fonte fora do ar: as outras continuam */ });
  });
- Promise.all(jobs).then(function () {
+ return Promise.all(jobs);
+ }
+ attempt().then(function () {
+ if (!results.length) {
+ /* Segunda tentativa curta: cobre limite momentâneo do conversor. */
+ status.textContent = "Buscando manchetes agora… tentando de novo.";
+ return new Promise(function (r) { setTimeout(r, 1500); }).then(attempt);
+ }
+ }).then(function () {
  newsLoading = false;
  btn.disabled = false; btn.textContent = "Atualizar agora";
  if (results.length) {
- var seen = {}, merged = [];
- results.sort(function (a, b) { return b.date - a.date; }).forEach(function (it) {
- var key = it.link || it.title;
- if (!seen[key]) { seen[key] = true; merged.push(it); }
- });
- newsItems = merged.slice(0, 40);
+ newsItems = mergeNews(results);
  newsLiveAt = Date.now();
+ newsCacheSave(newsItems);
  var hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
  status.textContent = "Atualizado às " + hora +
  (okCount < NEWS_FEEDS.length ? " · " + okCount + " de " + NEWS_FEEDS.length + " fontes responderam" : "") + ".";
  renderNews();
  } else {
  status.textContent = "Não consegui buscar as notícias agora. Mostrando as manchetes reunidas em " +
- NEWS_AS_OF + ". Toque em Atualizar agora para tentar de novo.";
+ newsFallbackLabel + ". Toque em Atualizar agora para tentar de novo.";
  }
  });
 }
 document.getElementById("news-refresh").addEventListener("click", function () { loadNews(true); });
-document.getElementById("news-updated").textContent =
- "Mostrando as manchetes reunidas em " + NEWS_AS_OF + " enquanto a busca ao vivo não termina.";
+(function () {
+ var cache = newsCacheLoad();
+ if (cache) {
+ newsItems = cache.items;
+ var d = new Date(cache.at);
+ newsFallbackLabel = d.toLocaleDateString("pt-BR") + ", às " +
+ d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+ }
+ document.getElementById("news-updated").textContent =
+ "Mostrando as manchetes reunidas em " + newsFallbackLabel + " enquanto a busca ao vivo não termina.";
+})();
 renderNewsFilters();
 renderNews();
 
@@ -1653,47 +1731,53 @@ function spawnHearts() {
  setTimeout(function (el) { el.remove(); }, 1600, h);
  }
 }
-var CAT_PHRASES = [
- "Miau.",
- "Prrr…",
- "Estou por aqui.",
- "Carinho, brincadeira ou soneca?",
- "Miau. Miau.",
- "Prrr… prrr…"
-];
+var CAT_PHRASES = ["Miau.", "Prrr…", "Miau. Miau.", "Prrr… prrr…", "Miau!"];
+var catTimers = {};
+function catLater(name, ms, fn) {
+ clearTimeout(catTimers[name]);
+ catTimers[name] = setTimeout(fn, ms);
+}
 catBtn.addEventListener("click", function () {
  if (catMood === "sleeping") {
- catMood = "awake"; catWrap.classList.remove("sleeping");
- catSay("Acordei!", "happy");
+ catMood = "awake";
+ catWrap.classList.remove("sleeping");
+ catWrap.classList.add("open");
+ catBtn.setAttribute("aria-expanded", "true");
+ catSay("Miau.", "happy");
  return;
  }
- catWrap.classList.toggle("open");
- if (catWrap.classList.contains("open")) catSay(pick(CAT_PHRASES));
+ var open = catWrap.classList.toggle("open");
+ catBtn.setAttribute("aria-expanded", open ? "true" : "false");
+ if (open) catSay(pick(CAT_PHRASES));
 });
 catWrap.querySelectorAll("[data-cat]").forEach(function (b) {
  b.addEventListener("click", function () {
  var act = b.dataset.cat;
+ if (catMood === "sleeping" && act !== "soneca") {
+ catMood = "awake"; catWrap.classList.remove("sleeping");
+ }
  if (act === "carinho") {
  spawnHearts();
- catWrap.classList.add("sleeping");
- catSay(pick(["Prrr…","Miau.","Prrr… prrr…"]));
- setTimeout(function () { if (catMood!== "sleeping") catWrap.classList.remove("sleeping"); }, 1400);
+ catWrap.classList.add("purring");
+ catSay(pick(["Prrr…", "Prrr… prrr…", "Miau."]), "happy");
+ catLater("purr", 1800, function () { delete catTimers.purr; catWrap.classList.remove("purring"); });
  } else if (act === "brincar") {
  catWrap.classList.add("playing");
- catSay(pick(["Novelo!","Peguei o novelo.","Miau!"]));
- setTimeout(function () { catWrap.classList.remove("playing"); }, 3200);
+ catSay(pick(["Miau!", "Miau. Miau."]));
+ catLater("play", 3400, function () { catWrap.classList.remove("playing"); });
  } else if (act === "soneca") {
  catMood = "sleeping";
+ catWrap.classList.remove("playing", "purring", "open");
  catWrap.classList.add("sleeping");
- catWrap.classList.remove("open");
- catSay("Vou tirar uma soneca aqui do lado.");
+ catBtn.setAttribute("aria-expanded", "false");
+ catSay("Prrr…");
  }
  });
 });
 /* Olhinhos seguem o cursor / o toque */
 var pupils = document.getElementById("pupils");
 document.addEventListener("pointermove", function (ev) {
- if (catMood === "sleeping") return;
+ if (!pupils || catMood === "sleeping") return;
  var r = catBtn.getBoundingClientRect();
  var dx = ev.clientX - (r.left + r.width / 2);
  var dy = ev.clientY - (r.top + r.height / 2);
@@ -1701,12 +1785,20 @@ document.addEventListener("pointermove", function (ev) {
  var move = Math.min(2.2, dist / 60);
  pupils.setAttribute("transform", "translate(" + (dx / dist * move).toFixed(2) + "," + (dy / dist * move).toFixed(2) + ")");
 });
+/* Piscada de vez em quando */
+(function blink() {
+ catLater("blink", 2600 + Math.random() * 3200, function () {
+ if (catMood !== "sleeping") {
+ catWrap.classList.add("purring");
+ catLater("blinkOff", 160, function () {
+ if (!catTimers.purr) catWrap.classList.remove("purring");
+ });
+ }
+ blink();
+ });
+})();
 /* Boas-vindas */
-setTimeout(function () {
- var doneCount = state.items.filter(function (i) { return i.done; }).length;
- if (doneCount > 0) catSay("Oi. " + doneCount + (doneCount === 1 ? " item concluído" : " itens concluídos") + " no Meu canto.");
- else catSay("Oi. Clique em mim para carinho, brincadeira ou soneca.");
-}, 900);
+setTimeout(function () { catSay("Miau."); }, 900);
 </script>
 </body>
 </html>
